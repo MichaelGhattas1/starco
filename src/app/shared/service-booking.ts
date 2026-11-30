@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../core/api-error';
@@ -8,6 +9,7 @@ import { PAYMENT_CURRENCY, CurrencyService } from '../core/currency.service';
 import { paymentLink, toApiDateTime } from '../core/media';
 import { LocaleService } from '../core/locale.service';
 import { BookingRequest, BookingType } from '../core/models';
+import { partyBase, quantityBase, quotedTourGuideFee, withTourGuide } from '../core/tour-guide';
 
 @Component({
   selector: 'app-service-booking',
@@ -20,9 +22,6 @@ import { BookingRequest, BookingType } from '../core/models';
         <h2 class="font-display text-4xl leading-none">{{ title() }}</h2>
         @if (price() != null) {
           <p class="mt-2 text-gold-300">{{ currency.display(price()) }}</p>
-          @if (currency.applied() !== currency.payment) {
-            <p class="mt-1 text-sm text-gold-200/70">{{ locale.t('reserve.paymobCharge', { amount: currency.charge(price()) }) }}</p>
-          }
         }
       </div>
       <label class="field">
@@ -56,15 +55,40 @@ import { BookingRequest, BookingType } from '../core/models';
         </label>
       }
       @if (hasTourGuide()) {
-        <label class="flex items-start gap-2">
-          <input class="mt-1" type="checkbox" formControlName="includeTourGuide" />
-          <span>
+        <label
+          class="grid cursor-pointer gap-1 rounded-[1.25rem] border p-4 transition"
+          [class.border-gold-300]="quote().includeTourGuide"
+          [class.bg-gold-300/10]="quote().includeTourGuide"
+          [class.border-gold-300/30]="!quote().includeTourGuide"
+        >
+          <span class="flex items-center gap-2 font-semibold">
+            <input type="checkbox" formControlName="includeTourGuide" />
             {{ locale.t('reserve.tourGuide') }}
-            <span class="block text-sm text-gold-300">
-              {{ locale.t('reserve.tourGuideFee', { amount: currency.display(tourGuideFee()) }) }}
-            </span>
           </span>
+          <span class="text-sm text-gold-200/80">{{ locale.t('reserve.tourGuideLead') }}</span>
+          <span class="text-sm text-gold-300">{{ locale.t('reserve.tourGuideFee', { amount: currency.display(configuredGuideFee()) }) }}</span>
         </label>
+      }
+      @if (price() != null) {
+        <dl class="grid gap-1 border-t border-gold-300/20 pt-3 text-sm">
+          <div class="flex items-center justify-between gap-3">
+            <dt>{{ locale.t('reserve.base') }}</dt>
+            <dd>{{ currency.display(baseAmount()) }}</dd>
+          </div>
+          @if (hasTourGuide()) {
+            <div class="flex items-center justify-between gap-3">
+              <dt>{{ locale.t('reserve.tourGuideLine') }}</dt>
+              <dd>{{ currency.display(guideAmount()) }}</dd>
+            </div>
+          }
+          <div class="mt-1 flex items-center justify-between gap-3 border-t border-gold-300/20 pt-2 font-semibold">
+            <dt>{{ locale.t('book.total') }}</dt>
+            <dd class="text-gold-300">{{ currency.display(totalAmount()) }}</dd>
+          </div>
+        </dl>
+        @if (currency.applied() !== currency.payment) {
+          <p class="text-sm text-gold-200/70">{{ locale.t('reserve.paymobCharge', { amount: currency.charge(totalAmount()) }) }}</p>
+        }
       }
       @if (error()) {
         <p class="text-sm text-red-200" role="alert">{{ error() }}</p>
@@ -90,10 +114,13 @@ export class ServiceBooking {
   readonly itemId = input.required<string>();
   readonly title = input.required<string>();
   readonly price = input<number | null>(null);
+  /** Per-child price for trips. Packages leave this empty. */
+  readonly childPrice = input<number | null>(null);
   readonly needsParty = input(false);
   /** Optional tour guide fee set by the admin. The checkbox is offered only when it is above zero. */
   readonly tourGuideFee = input<number | null | undefined>(null);
-  readonly hasTourGuide = computed(() => Number(this.tourGuideFee() ?? 0) > 0);
+  readonly hasTourGuide = computed(() => quotedTourGuideFee(this.tourGuideFee(), true) > 0);
+  readonly configuredGuideFee = computed(() => quotedTourGuideFee(this.tourGuideFee(), true));
 
   readonly working = signal(false);
   readonly error = signal<string | null>(null);
@@ -108,6 +135,7 @@ export class ServiceBooking {
     children: [0, [Validators.min(0), Validators.max(50)]],
     includeTourGuide: false,
   });
+  readonly quote = signal(this.form.getRawValue());
 
   constructor() {
     const email = this.auth.email() ?? '';
@@ -118,6 +146,24 @@ export class ServiceBooking {
     if (email) {
       this.form.controls.customerEmail.disable();
     }
+    this.quote.set(this.form.getRawValue());
+    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.quote.set(this.form.getRawValue()));
+  }
+
+  baseAmount(): number {
+    const value = this.quote();
+    if (this.needsParty()) {
+      return partyBase(Number(this.price() ?? 0), Number(this.childPrice() ?? 0), Number(value.adults), Number(value.children));
+    }
+    return quantityBase(Number(this.price() ?? 0), Number(value.quantity));
+  }
+
+  guideAmount(): number {
+    return quotedTourGuideFee(this.tourGuideFee(), this.hasTourGuide() && this.quote().includeTourGuide);
+  }
+
+  totalAmount(): number {
+    return withTourGuide(this.baseAmount(), this.tourGuideFee(), this.hasTourGuide() && this.quote().includeTourGuide);
   }
 
   submit(): void {
@@ -146,7 +192,9 @@ export class ServiceBooking {
       body.children = Number(value.children);
     }
     if (this.hasTourGuide()) {
-      body.includeTourGuide = value.includeTourGuide;
+      const include = value.includeTourGuide;
+      body.includeTourGuide = include;
+      body.tourGuideFee = include ? this.configuredGuideFee() : 0;
     }
     const id = this.itemId();
     if (this.kind() === BookingType.Trip) {

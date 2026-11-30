@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
+import { filter } from 'rxjs';
 import { AuthService } from '../core/auth.service';
 import { CartStore } from '../core/cart.store';
 import { LocaleService } from '../core/locale.service';
@@ -14,7 +15,7 @@ import { NoticeService } from '../core/notice.service';
   templateUrl: './public-shell.html',
   host: {
     '(document:keydown.escape)': 'closeMenu()',
-    '(document:click)': 'closeAccount()',
+    '(document:click)': 'closePopovers()',
   },
 })
 export class PublicShell {
@@ -24,15 +25,23 @@ export class PublicShell {
   readonly notice = inject(NoticeService);
   readonly menuOpen = signal(false);
   readonly accountOpen = signal(false);
+  readonly servicesOpen = signal(false);
+  readonly servicesActive = signal(false);
   readonly year = new Date().getFullYear();
 
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   constructor() {
     if (sessionStorage.getItem('plaza_expired') === '1') {
       sessionStorage.removeItem('plaza_expired');
       this.notice.error(this.locale.t('session.expired'));
     }
+    this.syncServices();
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      takeUntilDestroyed(),
+    ).subscribe(() => this.syncServices());
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const notice = params.get('notice');
       if (notice) {
@@ -57,16 +66,42 @@ export class PublicShell {
 
   closeMenu(): void {
     this.menuOpen.set(false);
-    this.accountOpen.set(false);
+    this.closePopovers();
   }
 
-  closeAccount(): void {
+  closePopovers(): void {
     this.accountOpen.set(false);
+    this.servicesOpen.set(false);
+  }
+
+  toggleServices(): void {
+    const next = !this.servicesOpen();
+    this.servicesOpen.set(next);
+    if (next) {
+      this.accountOpen.set(false);
+    }
+  }
+
+  toggleAccount(): void {
+    const next = !this.accountOpen();
+    this.accountOpen.set(next);
+    if (next) {
+      this.servicesOpen.set(false);
+    }
   }
 
   accountInitial(): string {
     const name = this.auth.name()?.trim();
     return name ? name.charAt(0).toLocaleUpperCase() : 'A';
+  }
+
+  private syncServices(): void {
+    const match = { paths: 'subset' as const, queryParams: 'ignored' as const, fragment: 'ignored' as const, matrixParams: 'ignored' as const };
+    this.servicesActive.set(
+      this.router.isActive('/trips', match) ||
+      this.router.isActive('/packages', match) ||
+      this.router.isActive('/transport', match),
+    );
   }
 
   logout(): void {

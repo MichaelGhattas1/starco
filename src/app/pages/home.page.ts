@@ -85,7 +85,7 @@ export class HomePage {
         this.hotels.set(hotels);
         this.trips.set(trips);
         this.transports.set(transports);
-        this.offers.set(offers);
+        this.offers.set(offers.filter((item) => item.isActive !== false));
         this.sliders.set(sliders);
         this.about.set(about);
         this.loading.set(false);

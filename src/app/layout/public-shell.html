@@ -21,9 +21,27 @@
       <div class="site-links">
         <a routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.home') }}</a>
         <a routerLink="/hotels" routerLinkActive="nav-active" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.hotels') }}</a>
-        <a routerLink="/packages" routerLinkActive="nav-offer-active" class="nav-offer" (click)="closeMenu()"><span>{{ locale.t('nav.offers') }}</span></a>
-        <a routerLink="/trips" routerLinkActive="nav-active" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.trips') }}</a>
-        <a routerLink="/transport" routerLinkActive="nav-active" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.transport') }}</a>
+        <div class="nav-services" (click)="$event.stopPropagation()">
+          <button
+            type="button"
+            class="nav-link nav-services-btn"
+            [class.nav-active]="servicesActive()"
+            [attr.aria-expanded]="servicesOpen()"
+            aria-haspopup="menu"
+            aria-controls="services-menu"
+            (click)="toggleServices()"
+          >
+            {{ locale.t('nav.services') }}
+            <span class="nav-caret" [class.is-open]="servicesOpen()" aria-hidden="true"></span>
+          </button>
+          @if (servicesOpen()) {
+            <div id="services-menu" class="nav-services-menu" role="menu">
+              <a routerLink="/trips" routerLinkActive="nav-active" class="nav-link" role="menuitem" (click)="closeMenu()">{{ locale.t('nav.trips') }}</a>
+              <a routerLink="/packages" routerLinkActive="nav-offer-active" class="nav-offer" role="menuitem" (click)="closeMenu()"><span>{{ locale.t('nav.offers') }}</span></a>
+              <a routerLink="/transport" routerLinkActive="nav-active" class="nav-link" role="menuitem" (click)="closeMenu()">{{ locale.t('nav.transport') }}</a>
+            </div>
+          }
+        </div>
         <a routerLink="/events" routerLinkActive="nav-active" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.events') }}</a>
         <a routerLink="/about" routerLinkActive="nav-active" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.about') }}</a>
         <a routerLink="/contact" routerLinkActive="nav-active" class="nav-link" (click)="closeMenu()">{{ locale.t('nav.contact') }}</a>
@@ -50,7 +68,7 @@
             class="btn btn-line nav-account-btn"
             [attr.aria-expanded]="accountOpen()"
             aria-controls="account-menu"
-            (click)="accountOpen.set(!accountOpen())"
+            (click)="toggleAccount()"
           >
             @if (auth.isLoggedIn()) {
               <span class="nav-account-mark" aria-hidden="true">{{ accountInitial() }}</span>

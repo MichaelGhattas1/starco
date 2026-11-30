@@ -5,7 +5,7 @@
         <img [src]="heroImage()" [alt]="slide()?.tittle || locale.t('brand.plaza')" class="absolute inset-0 h-full w-full object-cover" />
       }
       <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/55 to-navy-950/10"></div>
-      <div class="relative flex h-full min-h-80 flex-col justify-end gap-5 p-5 sm:min-h-[28rem] sm:p-8 lg:min-h-[32rem] lg:p-10">
+      <div class="on-shade relative flex h-full min-h-80 flex-col justify-end gap-5 p-5 sm:min-h-[28rem] sm:p-8 lg:min-h-[32rem] lg:p-10">
         <p class="kicker">{{ locale.t('home.kicker') }}</p>
         <h1 class="max-w-xl font-display text-4xl leading-[0.95] sm:text-6xl lg:text-7xl">
           {{ slide()?.tittle || locale.t('home.stay') }}
@@ -35,7 +35,7 @@
             @for (item of sliders(); track item.id; let index = $index) {
               <button
                 type="button"
-                class="h-1.5 rounded-full bg-gold-100/35"
+                class="h-1.5 rounded-full bg-white/45"
                 [class.w-8]="slideIndex() === index"
                 [class.bg-gold-400]="slideIndex() === index"
                 [class.w-3]="slideIndex() !== index"
@@ -97,12 +97,12 @@
         </div>
       }
       @if (image(page.square2ImageId); as src) {
-        <div class="absolute end-0 top-[18%] z-10 h-[48%] w-[54%] overflow-hidden rounded-[1.6rem] shadow-2xl ring-4 ring-navy-950">
+        <div class="absolute end-0 top-[18%] z-10 h-[48%] w-[54%] overflow-hidden rounded-[1.6rem] shadow-2xl ring-4 ring-white">
           <img [src]="src" alt="" class="h-full w-full object-cover" />
         </div>
       }
       @if (image(page.circleImageId); as src) {
-        <div class="absolute bottom-0 start-[10%] z-20 aspect-square w-[42%] overflow-hidden rounded-full shadow-2xl ring-4 ring-navy-950">
+        <div class="absolute bottom-0 start-[10%] z-20 aspect-square w-[42%] overflow-hidden rounded-full shadow-2xl ring-4 ring-white">
           <img [src]="src" alt="" class="h-full w-full object-cover" />
         </div>
       }

@@ -3,7 +3,7 @@
   <h1 class="font-display text-5xl">{{ locale.t('pay.title') }}</h1>
   <p class="mt-3" role="status">{{ loading() ? locale.t('load.payment') : message() }}</p>
   @if (detail()) {
-    <pre class="mt-4 overflow-auto rounded-2xl bg-navy-950 p-4 text-xs text-gold-200">{{ detail() }}</pre>
+    <pre class="mt-4 overflow-auto rounded-2xl border border-navy-900/10 bg-[#f7f4ee] p-4 text-xs text-navy-800">{{ detail() }}</pre>
   }
   <label class="mt-5 grid gap-1 text-sm">
     {{ locale.t('field.paymentRef') }}

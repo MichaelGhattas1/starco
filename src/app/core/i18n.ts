@@ -2,6 +2,7 @@ export const I18N = {
   'nav.skip': { en: 'Skip to content', ar: 'تخطي إلى المحتوى' },
   'nav.home': { en: 'Home', ar: 'الرئيسية' },
   'nav.hotels': { en: 'Hotels', ar: 'الفنادق' },
+  'nav.services': { en: 'Services', ar: 'الخدمات' },
   'nav.offers': { en: 'Offers', ar: 'العروض' },
   'nav.trips': { en: 'Trips', ar: 'الرحلات' },
   'nav.transport': { en: 'Transport', ar: 'النقل' },
@@ -271,8 +272,12 @@ export const I18N = {
   'book.viewMine': { en: 'View my bookings', ar: 'عرض حجوزاتي' },
 
   'reserve.title': { en: 'Reserve', ar: 'احجز' },
-  'reserve.tourGuide': { en: 'Add a tour guide', ar: 'أضف مرشدًا سياحيًا' },
-  'reserve.tourGuideFee': { en: 'Tour guide fee: {amount}', ar: 'رسوم المرشد السياحي: {amount}' },
+  'reserve.base': { en: 'Base price', ar: 'السعر الأساسي' },
+  'reserve.tourGuide': { en: 'Add Tour Guide', ar: 'إضافة مرشد سياحي' },
+  'reserve.tourGuideLead': { en: 'Professional tour guide', ar: 'مرشد سياحي محترف' },
+  'reserve.tourGuideFee': { en: 'Additional fee: {amount}', ar: 'رسوم إضافية: {amount}' },
+  'reserve.tourGuideLine': { en: 'Tour guide', ar: 'المرشد السياحي' },
+  'book.tourGuide': { en: 'Tour guide', ar: 'المرشد السياحي' },
   'reserve.paymobCharge': { en: 'Paymob is charged {amount}.', ar: 'يُحصَّل Paymob مبلغ {amount}.' },
 
   'day.0': { en: 'Sunday', ar: 'الأحد' },

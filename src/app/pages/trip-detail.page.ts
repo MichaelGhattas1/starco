@@ -49,6 +49,7 @@ import { ServiceBooking } from '../shared/service-booking';
             [itemId]="item.id"
             [title]="label(item)"
             [price]="item.pricePerPerson"
+            [childPrice]="item.pricePerChild"
             [needsParty]="true"
             [tourGuideFee]="item.tourGuideFee"
           />

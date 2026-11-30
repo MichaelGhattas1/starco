@@ -314,6 +314,7 @@ export interface BookingRequest {
   checkOut?: string;
   extraBed?: boolean;
   includeTourGuide?: boolean;
+  tourGuideFee?: number;
   encodedTripId?: string;
   encodedTransportId?: string;
   encodedEventId?: string;
