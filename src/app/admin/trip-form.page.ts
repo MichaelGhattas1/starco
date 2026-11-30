@@ -56,6 +56,18 @@ import { NoticeService } from '../core/notice.service';
             <p class="mt-1 text-xs text-gold-200/70">{{ currency.usdInputNote(form.controls.pricePerChild.value) }}</p>
           }
         </div>
+        <div>
+          <label class="field">Tour guide fee (USD)
+            @if (pricesReady()) {
+              <input type="number" min="0" step="0.01" formControlName="tourGuideFee" />
+            } @else {
+              <span>Loading the USD price…</span>
+            }
+          </label>
+          @if (pricesReady()) {
+            <p class="mt-1 text-xs text-gold-200/70">Clients can add a tour guide for this fee. Use 0 to hide the option. {{ currency.usdInputNote(form.controls.tourGuideFee.value) }}</p>
+          }
+        </div>
         <label class="field">Price range <input formControlName="priceRange" /></label>
         <label class="field">Start <input type="date" formControlName="startDate" /></label>
         <label class="field">End <input type="date" formControlName="endDate" /></label>
@@ -112,6 +124,7 @@ export class TripFormPage {
     durationHours: [0, [Validators.required, Validators.min(0)]],
     pricePerPerson: [0.01, [Validators.required, Validators.min(0.01)]],
     pricePerChild: [0.01, [Validators.required, Validators.min(0.01)]],
+    tourGuideFee: [0, [Validators.required, Validators.min(0)]],
     priceRange: [''],
     maxCapacity: [1, [Validators.required, Validators.min(1)]],
     startDate: '',
@@ -123,7 +136,7 @@ export class TripFormPage {
     applyStoredUsd(
       this.currency,
       (values) => this.form.patchValue(values),
-      ['pricePerPerson', 'pricePerChild'],
+      ['pricePerPerson', 'pricePerChild', 'tourGuideFee'],
       () => this.storedUsd(),
       () => {
         this.storedUsd.set(null);
@@ -159,6 +172,7 @@ export class TripFormPage {
         this.storedUsd.set({
           pricePerPerson: trip.pricePerPerson,
           pricePerChild: trip.pricePerChild,
+          tourGuideFee: trip.tourGuideFee ?? 0,
         });
         this.imageIds.set((trip.images ?? []).flatMap((file) => (file.id == null ? [] : [file.id])));
       },
@@ -206,7 +220,8 @@ export class TripFormPage {
     const value = this.form.getRawValue();
     const pricePerPerson = this.currency.toEgpAmount(value.pricePerPerson);
     const pricePerChild = this.currency.toEgpAmount(value.pricePerChild);
-    if (pricePerPerson == null || pricePerChild == null || this.priceLoading()) {
+    const tourGuideFee = this.currency.toEgpAmount(value.tourGuideFee);
+    if (pricePerPerson == null || pricePerChild == null || tourGuideFee == null || this.priceLoading()) {
       this.error.set('A live USD rate is required before this price can be saved.');
       return;
     }
@@ -223,6 +238,7 @@ export class TripFormPage {
       durationHours: Number(value.durationHours),
       pricePerPerson,
       pricePerChild,
+      tourGuideFee,
       priceRange: value.priceRange.trim() || null,
       maxCapacity: Number(value.maxCapacity),
       startDate: value.startDate ? toApiDateTime(value.startDate, 12) : null,

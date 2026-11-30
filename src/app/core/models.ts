@@ -229,6 +229,8 @@ export interface BookingResult {
   children?: number | null;
   roomsBooked?: number | null;
   extraBed?: boolean | null;
+  includeTourGuide?: boolean | null;
+  tourGuideFee?: number | null;
   totalPrice: number;
   checkIn: string;
   checkOut: string;
@@ -311,6 +313,7 @@ export interface BookingRequest {
   checkIn?: string;
   checkOut?: string;
   extraBed?: boolean;
+  includeTourGuide?: boolean;
   encodedTripId?: string;
   encodedTransportId?: string;
   encodedEventId?: string;
@@ -349,6 +352,7 @@ export interface Trip {
   durationHours: number;
   pricePerPerson: number;
   pricePerChild: number;
+  tourGuideFee?: number | null;
   priceRange: string | null;
   maxCapacity: number;
   startDate: string | null;
@@ -370,6 +374,7 @@ export interface TripWrite {
   durationHours: number;
   pricePerPerson: number;
   pricePerChild: number;
+  tourGuideFee?: number | null;
   priceRange: string | null;
   maxCapacity: number;
   startDate?: string | null;
@@ -489,6 +494,7 @@ export interface TravelPackage {
   descriptionAr: string | null;
   durationDays: number;
   packagePrice: number;
+  tourGuideFee?: number | null;
   priceRange: string | null;
   maxPackagesAvailable: number;
   startDate: string | null;
@@ -514,6 +520,7 @@ export interface PackageWrite {
   descriptionAr: string;
   durationDays: number;
   packagePrice: number;
+  tourGuideFee?: number | null;
   priceRange: string | null;
   maxPackagesAvailable: number;
   startDate?: string | null;

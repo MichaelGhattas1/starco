@@ -55,7 +55,7 @@ import { ServiceBooking } from '../shared/service-booking';
           }
         </article>
         @if (pack.id) {
-          <app-service-booking [kind]="kind" [itemId]="pack.id" [title]="label(pack)" [price]="pack.packagePrice" />
+          <app-service-booking [kind]="kind" [itemId]="pack.id" [title]="label(pack)" [price]="pack.packagePrice" [tourGuideFee]="pack.tourGuideFee" />
         }
       </div>
     }

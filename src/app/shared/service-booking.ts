@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../core/api-error';
@@ -55,6 +55,17 @@ import { BookingRequest, BookingType } from '../core/models';
           <input type="number" min="0" max="50" formControlName="children" />
         </label>
       }
+      @if (hasTourGuide()) {
+        <label class="flex items-start gap-2">
+          <input class="mt-1" type="checkbox" formControlName="includeTourGuide" />
+          <span>
+            {{ locale.t('reserve.tourGuide') }}
+            <span class="block text-sm text-gold-300">
+              {{ locale.t('reserve.tourGuideFee', { amount: currency.display(tourGuideFee()) }) }}
+            </span>
+          </span>
+        </label>
+      }
       @if (error()) {
         <p class="text-sm text-red-200" role="alert">{{ error() }}</p>
       }
@@ -80,6 +91,9 @@ export class ServiceBooking {
   readonly title = input.required<string>();
   readonly price = input<number | null>(null);
   readonly needsParty = input(false);
+  /** Optional tour guide fee set by the admin. The checkbox is offered only when it is above zero. */
+  readonly tourGuideFee = input<number | null | undefined>(null);
+  readonly hasTourGuide = computed(() => Number(this.tourGuideFee() ?? 0) > 0);
 
   readonly working = signal(false);
   readonly error = signal<string | null>(null);
@@ -92,6 +106,7 @@ export class ServiceBooking {
     quantity: [1, [Validators.required, Validators.min(1), Validators.max(1000)]],
     adults: [1, [Validators.min(1), Validators.max(50)]],
     children: [0, [Validators.min(0), Validators.max(50)]],
+    includeTourGuide: false,
   });
 
   constructor() {
@@ -129,6 +144,9 @@ export class ServiceBooking {
     if (this.needsParty()) {
       body.adults = Number(value.adults);
       body.children = Number(value.children);
+    }
+    if (this.hasTourGuide()) {
+      body.includeTourGuide = value.includeTourGuide;
     }
     const id = this.itemId();
     if (this.kind() === BookingType.Trip) {

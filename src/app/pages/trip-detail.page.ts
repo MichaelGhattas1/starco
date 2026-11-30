@@ -50,6 +50,7 @@ import { ServiceBooking } from '../shared/service-booking';
             [title]="label(item)"
             [price]="item.pricePerPerson"
             [needsParty]="true"
+            [tourGuideFee]="item.tourGuideFee"
           />
         }
       </div>

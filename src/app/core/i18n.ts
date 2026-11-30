@@ -271,6 +271,8 @@ export const I18N = {
   'book.viewMine': { en: 'View my bookings', ar: 'عرض حجوزاتي' },
 
   'reserve.title': { en: 'Reserve', ar: 'احجز' },
+  'reserve.tourGuide': { en: 'Add a tour guide', ar: 'أضف مرشدًا سياحيًا' },
+  'reserve.tourGuideFee': { en: 'Tour guide fee: {amount}', ar: 'رسوم المرشد السياحي: {amount}' },
   'reserve.paymobCharge': { en: 'Paymob is charged {amount}.', ar: 'يُحصَّل Paymob مبلغ {amount}.' },
 
   'day.0': { en: 'Sunday', ar: 'الأحد' },

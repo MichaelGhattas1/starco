@@ -36,6 +36,18 @@ import { NoticeService } from '../core/notice.service';
             <p class="mt-1 text-xs text-gold-200/70">{{ currency.usdInputNote(form.controls.packagePrice.value) }}</p>
           }
         </div>
+        <div>
+          <label class="field">Tour guide fee (USD)
+            @if (pricesReady()) {
+              <input type="number" min="0" step="0.01" formControlName="tourGuideFee" />
+            } @else {
+              <span>Loading the USD price…</span>
+            }
+          </label>
+          @if (pricesReady()) {
+            <p class="mt-1 text-xs text-gold-200/70">Clients can add a tour guide for this fee. Use 0 to hide the option. {{ currency.usdInputNote(form.controls.tourGuideFee.value) }}</p>
+          }
+        </div>
         <label class="field">Available <input type="number" min="1" formControlName="maxPackagesAvailable" /></label>
         <label class="field md:col-span-2">Price range <input formControlName="priceRange" /></label>
         <label class="field">Nights <input type="number" min="0" formControlName="nightsCount" /></label>
@@ -139,6 +151,7 @@ export class PackageFormPage {
     descriptionAr: ['', Validators.required],
     durationDays: [1, [Validators.required, Validators.min(1), Validators.max(365)]],
     packagePrice: [0.01, [Validators.required, Validators.min(0.01)]],
+    tourGuideFee: [0, [Validators.required, Validators.min(0)]],
     priceRange: [''],
     maxPackagesAvailable: [1, [Validators.required, Validators.min(1)]],
     nightsCount: null as number | null,
@@ -153,7 +166,7 @@ export class PackageFormPage {
     applyStoredUsd(
       this.currency,
       (values) => this.form.patchValue(values),
-      ['packagePrice'],
+      ['packagePrice', 'tourGuideFee'],
       () => this.storedUsd(),
       () => {
         this.storedUsd.set(null);
@@ -194,7 +207,7 @@ export class PackageFormPage {
         this.tripIds.set(idsOf(item.trips));
         this.transportIds.set(idsOf(item.transports));
         this.eventIds.set(idsOf(item.events));
-        this.storedUsd.set({ packagePrice: item.packagePrice });
+        this.storedUsd.set({ packagePrice: item.packagePrice, tourGuideFee: item.tourGuideFee ?? 0 });
         this.imageIds.set((item.images ?? []).flatMap((file) => (file.id == null ? [] : [file.id])));
         if (item.hotelId) {
           this.loadRooms(item.hotelId, item.roomId);
@@ -254,7 +267,8 @@ export class PackageFormPage {
     }
     const value = this.form.getRawValue();
     const packagePrice = this.currency.toEgpAmount(value.packagePrice);
-    if (packagePrice == null || this.priceLoading()) {
+    const tourGuideFee = this.currency.toEgpAmount(value.tourGuideFee);
+    if (packagePrice == null || tourGuideFee == null || this.priceLoading()) {
       this.error.set('A live USD rate is required before this price can be saved.');
       return;
     }
@@ -270,6 +284,7 @@ export class PackageFormPage {
       descriptionAr: value.descriptionAr.trim(),
       durationDays: Number(value.durationDays),
       packagePrice,
+      tourGuideFee,
       priceRange: value.priceRange.trim() || null,
       maxPackagesAvailable: Number(value.maxPackagesAvailable),
       startDate: value.startDate ? toApiDateTime(value.startDate, 12) : null,
