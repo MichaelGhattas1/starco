@@ -4,7 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../core/api-error';
 import { ApiService } from '../core/api.service';
-import { firstPhotoProblem, PHOTO_RULES } from '../core/image-file';
+import { firstPhotoProblem } from '../core/image-file';
 import { extractIds } from '../core/media';
 import { PlazaInnType, TransportWrite } from '../core/models';
 import { CurrencyService, applyStoredUsd } from '../core/currency.service';
@@ -48,8 +48,7 @@ import { NoticeService } from '../core/notice.service';
       <label class="field">Arabic description <textarea rows="4" formControlName="descriptionAr" dir="rtl"></textarea></label>
       <label class="flex items-center gap-2"><input type="checkbox" formControlName="isActive" /> Active</label>
       <div>
-        <p class="text-sm text-gold-200/80">{{ rules }}</p>
-        <input class="mt-2" type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="upload($event)" />
+        <input class="mt-2" type="file" accept="image/*" multiple (change)="upload($event)" />
         <ul class="mt-3 grid gap-2">
           @for (id of imageIds(); track id) {
             <li class="flex items-center justify-between gap-3">
@@ -74,7 +73,6 @@ export class TransportFormPage {
   private readonly storedUsd = signal<Record<string, number> | null>(null);
   private readonly priceLoading = signal(false);
   readonly pricesReady = computed(() => this.currency.canUse('USD') && !this.priceLoading());
-  readonly rules = PHOTO_RULES;
   readonly itemId = signal<string | null>(null);
   readonly imageIds = signal<number[]>([]);
   readonly saving = signal(false);

@@ -42,9 +42,8 @@
         }
         <label class="btn btn-line mt-3 w-fit">
           Add restaurant photos
-          <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="upload($event, 'restaurant')" />
+          <input class="sr-only" type="file" accept="image/*" multiple (change)="upload($event, 'restaurant')" />
         </label>
-        <p class="mt-2 text-sm text-gold-200/80">JPEG, PNG, or WebP. Shorter side at least 480 px, longer side at most 4096 px, and 5 MB or less.</p>
       </div>
       <div>
         <h3 class="font-display text-3xl">Menus</h3>
@@ -101,9 +100,8 @@
         }
         <label class="btn btn-line mt-3 w-fit">
           Add cafe photos
-          <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="upload($event, 'cafe')" />
+          <input class="sr-only" type="file" accept="image/*" multiple (change)="upload($event, 'cafe')" />
         </label>
-        <p class="mt-2 text-sm text-gold-200/80">JPEG, PNG, or WebP. Shorter side at least 480 px, longer side at most 4096 px, and 5 MB or less.</p>
       </div>
       <div>
         <h3 class="font-display text-3xl">Menus</h3>

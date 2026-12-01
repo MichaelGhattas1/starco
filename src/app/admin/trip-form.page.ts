@@ -4,7 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../core/api-error';
 import { ApiService } from '../core/api.service';
-import { firstPhotoProblem, PHOTO_RULES } from '../core/image-file';
+import { firstPhotoProblem } from '../core/image-file';
 import { extractIds, fromApiDate, toApiDateTime } from '../core/media';
 import { PlazaInnType, TripWrite } from '../core/models';
 import { CurrencyService, applyStoredUsd } from '../core/currency.service';
@@ -77,8 +77,7 @@ import { NoticeService } from '../core/notice.service';
         Active
       </label>
       <div>
-        <p class="text-sm text-gold-200/80">{{ rules }}</p>
-        <input class="mt-2" type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="upload($event)" />
+        <input class="mt-2" type="file" accept="image/*" multiple (change)="upload($event)" />
         <ul class="mt-3 grid gap-2">
           @for (id of imageIds(); track id) {
             <li class="flex items-center justify-between gap-3">
@@ -105,7 +104,6 @@ export class TripFormPage {
   private readonly storedUsd = signal<Record<string, number> | null>(null);
   private readonly priceLoading = signal(false);
   readonly pricesReady = computed(() => this.currency.canUse('USD') && !this.priceLoading());
-  readonly rules = PHOTO_RULES;
   readonly tripId = signal<string | null>(null);
   readonly imageIds = signal<number[]>([]);
   readonly saving = signal(false);

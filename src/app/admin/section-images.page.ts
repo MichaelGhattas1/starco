@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { Title } from '@angular/platform-browser';
 import { errorMessage } from '../core/api-error';
 import { ApiService } from '../core/api.service';
-import { firstPhotoProblem, PHOTO_RULES } from '../core/image-file';
+import { firstPhotoProblem } from '../core/image-file';
 import { extractIds, mediaUrl } from '../core/media';
 import { FileDto, PlazaInnType } from '../core/models';
 import { NoticeService } from '../core/notice.service';
@@ -23,8 +23,7 @@ import { NoticeService } from '../core/notice.service';
         }
       </select>
     </label>
-    <p class="mt-4 text-sm text-gold-200/80">{{ rules }}</p>
-    <input class="mt-2" type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="upload($event)" />
+    <input class="mt-2" type="file" accept="image/*" multiple (change)="upload($event)" />
     @if (loading()) {
       <p class="mt-4" role="status">Loading photos…</p>
     } @else if (error()) {
@@ -54,7 +53,6 @@ import { NoticeService } from '../core/notice.service';
 export class SectionImagesPage {
   private readonly api = inject(ApiService);
   private readonly notice = inject(NoticeService);
-  readonly rules = PHOTO_RULES;
   readonly types = [
     { value: PlazaInnType.Hotel, label: 'Hotels' },
     { value: PlazaInnType.Room, label: 'Rooms' },

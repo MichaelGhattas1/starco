@@ -30,7 +30,7 @@
       <input
         class="sr-only"
         type="file"
-        accept="image/jpeg,image/png,image/webp"
+        accept="image/*"
         multiple
         (change)="upload($event, 'images')"
       />
@@ -40,11 +40,10 @@
       <input
         class="sr-only"
         type="file"
-        accept="image/jpeg,image/png,image/webp"
+        accept="image/*"
         (change)="upload($event, 'logo')"
       />
     </label>
-    <p class="text-sm text-gold-200/80">Logo files can be wide or short; JPEG, PNG, or WebP up to 5 MB.</p>
     <div class="flex flex-wrap gap-2">
       @for (id of imageIds(); track id) {
         <button type="button" class="btn btn-line" (click)="removeImage(id)">Remove {{ id }}</button>
