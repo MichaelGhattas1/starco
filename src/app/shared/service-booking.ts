@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FieldError } from './field-error';
 import { Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../core/api-error';
 import { ApiService } from '../core/api.service';
@@ -13,7 +14,7 @@ import { partyBase, quantityBase, quotedTourGuideFee, withTourGuide } from '../c
 
 @Component({
   selector: 'app-service-booking',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, FieldError, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form class="panel grid gap-4 p-5" [formGroup]="form" (ngSubmit)="submit()">
@@ -175,7 +176,6 @@ export class ServiceBooking {
     }
     if (this.form.invalid || !this.itemId()) {
       this.form.markAllAsTouched();
-      this.error.set('Enter your name, email, phone, a date, and a quantity.');
       return;
     }
     const value = this.form.getRawValue();
