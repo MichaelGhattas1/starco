@@ -6,9 +6,9 @@
   --color-navy-900: #0c2340;
   --color-navy-800: #143056;
   --color-navy-700: #1c406e;
-  --color-gold-100: #f8f1de;
-  --color-gold-200: #f0e2bc;
-  --color-gold-300: #e6cf8a;
+  --color-gold-100: #1a334d;
+  --color-gold-200: #3e5670;
+  --color-gold-300: #6f5412;
   --color-gold-400: #d4af37;
   --color-gold-500: #b8922a;
   --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -18,14 +18,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-gold-500) var(--color-navy-900);
+    scrollbar-color: var(--color-gold-500) #efeae0;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-gold-500) var(--color-navy-900);
+    scrollbar-color: var(--color-gold-500) #efeae0;
   }
 
   ::-webkit-scrollbar {
@@ -34,12 +34,12 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-navy-900);
+    background: #efeae0;
   }
 
   ::-webkit-scrollbar-thumb {
     background: var(--color-gold-500);
-    border: 2px solid var(--color-navy-900);
+    border: 2px solid #efeae0;
     border-radius: 999px;
   }
 
@@ -48,7 +48,7 @@
   }
 
   ::-webkit-scrollbar-corner {
-    background: var(--color-navy-900);
+    background: #efeae0;
   }
 
   body {
@@ -56,11 +56,8 @@
     max-width: 100%;
     overflow-x: clip;
     min-height: 100vh;
-    background:
-      radial-gradient(1200px 500px at 10% -10%, rgb(212 175 55 / 0.16), transparent 55%),
-      radial-gradient(900px 420px at 100% 0%, rgb(28 64 110 / 0.55), transparent 50%),
-      var(--color-navy-950);
-    color: var(--color-gold-100);
+    background: #fff;
+    color: var(--color-navy-950);
     font-family: var(--font-sans);
   }
 
@@ -84,10 +81,10 @@
     min-width: 0;
     box-sizing: border-box;
     border-radius: 0.85rem;
-    border: 1px solid rgb(230 207 138 / 0.35);
-    background: rgb(7 20 34 / 0.55);
+    border: 1px solid rgb(111 84 18 / 0.35);
+    background: #fff;
     padding: 0.7rem 0.9rem;
-    color: var(--color-gold-100);
+    color: var(--color-navy-950);
   }
 
   .field :is(input, textarea, select) {
@@ -105,7 +102,7 @@
   }
 
   .field ::placeholder {
-    color: rgb(248 241 222 / 0.45);
+    color: rgb(26 51 77 / 0.45);
   }
 
   .field:focus,
@@ -159,9 +156,9 @@
   }
 
   .btn-line {
-    border: 1px solid rgb(230 207 138 / 0.55);
-    background: transparent;
-    color: var(--color-gold-100);
+    border: 1px solid rgb(111 84 18 / 0.55);
+    background: #fff;
+    color: var(--color-navy-950);
   }
 
   .btn-line:hover:not(:disabled) {
@@ -175,10 +172,10 @@
   }
 
   .panel {
-    border: 1px solid rgb(230 207 138 / 0.22);
+    border: 1px solid rgb(20 48 86 / 0.1);
     border-radius: 1.25rem;
-    background: rgb(12 35 64 / 0.72);
-    box-shadow: 0 20px 50px rgb(0 0 0 / 0.22);
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(20 48 86 / 0.06);
   }
 
   .room-dialog {
@@ -188,13 +185,13 @@
     margin: auto;
     border: 1px solid rgb(230 207 138 / 0.22);
     border-radius: 1.25rem;
-    background: var(--color-navy-900);
-    color: var(--color-gold-100);
+    background: #fff;
+    color: var(--color-navy-950);
     padding: 0;
   }
 
   .room-dialog::backdrop {
-    background: rgb(7 20 34 / 0.72);
+    background: rgb(7 20 34 / 0.45);
   }
 
   .confirm-dialog {
@@ -202,13 +199,13 @@
     margin: auto;
     border: 1px solid rgb(230 207 138 / 0.35);
     border-radius: 1.25rem;
-    background: var(--color-navy-900);
-    color: var(--color-gold-100);
+    background: #fff;
+    color: var(--color-navy-950);
     padding: 0;
   }
 
   .confirm-dialog::backdrop {
-    background: rgb(7 20 34 / 0.72);
+    background: rgb(7 20 34 / 0.45);
   }
 
   .rich-text :is(ul, ol) {
@@ -227,6 +224,135 @@
   .rich-text a {
     color: var(--color-gold-300);
     text-decoration: underline;
+  }
+
+  .itinerary {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .itinerary-intro {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .itinerary-days {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .itinerary-day {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem 1rem;
+    align-items: start;
+    border: 1px solid rgb(20 48 86 / 0.1);
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1rem 1.05rem;
+    box-shadow: 0 10px 28px rgb(20 48 86 / 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .itinerary-day:not(:has(.itinerary-index)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .itinerary-day:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgb(20 48 86 / 0.1);
+  }
+
+  .itinerary-index {
+    display: grid;
+    width: 4.1rem;
+    min-height: 4.1rem;
+    place-items: center;
+    align-content: center;
+    border-radius: 999px;
+    background: var(--color-gold-400);
+    color: var(--color-navy-950);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .itinerary-index small {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .itinerary-day h3,
+  .itinerary-highlights h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .itinerary-day ul,
+  .itinerary-highlights ul {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .itinerary-day li,
+  .itinerary-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.55;
+  }
+
+  .itinerary-day svg,
+  .itinerary-highlights svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+    margin-top: 0.2rem;
+    fill: none;
+    stroke: var(--color-gold-300);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .itinerary-highlights svg {
+    fill: var(--color-gold-400);
+    stroke: var(--color-navy-950);
+  }
+
+  .itinerary-highlights {
+    border-top: 1px solid rgb(20 48 86 / 0.1);
+    padding-top: 0.4rem;
+  }
+
+  .itinerary-highlights ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 700px) {
+    .itinerary-highlights ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .itinerary-day {
+      transition: none;
+    }
+
+    .itinerary-day:hover {
+      transform: none;
+    }
   }
 
   .toast-host {
@@ -277,6 +403,19 @@
     color: var(--color-gold-300);
   }
 
+  .on-shade,
+  .on-shade :is(h1, p, button) {
+    color: #f8f1de;
+  }
+
+  .on-shade .kicker {
+    color: #e6cf8a;
+  }
+
+  .on-shade .btn-gold {
+    color: var(--color-navy-950);
+  }
+
   .logo-mark {
     display: inline-flex;
     height: 2.5rem;
@@ -301,8 +440,8 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    border-bottom: 1px solid rgb(230 207 138 / 0.16);
-    background: rgb(7 20 34 / 0.84);
+    border-bottom: 1px solid rgb(20 48 86 / 0.08);
+    background: #fff;
     backdrop-filter: blur(18px);
   }
 
@@ -337,10 +476,10 @@
     width: 2.75rem;
     height: 2.75rem;
     margin-inline-start: auto;
-    border: 1px solid rgb(230 207 138 / 0.45);
+    border: 1px solid rgb(111 84 18 / 0.45);
     border-radius: 999px;
-    background: rgb(12 35 64 / 0.45);
-    color: var(--color-gold-100);
+    background: #fff;
+    color: var(--color-navy-950);
   }
 
   .nav-toggle-bars,
@@ -401,9 +540,10 @@
     max-height: calc(100vh - 4.5rem);
     overflow: auto;
     padding: 0.85rem 1rem 1rem;
-    border-bottom: 1px solid rgb(230 207 138 / 0.28);
-    background: #071422;
-    box-shadow: 0 24px 40px rgb(0 0 0 / 0.45);
+    border-bottom: 1px solid rgb(20 48 86 / 0.08);
+    background: #fff;
+    color: var(--color-navy-950);
+    box-shadow: 0 18px 36px rgb(20 48 86 / 0.1);
   }
 
   .site-links,
@@ -416,7 +556,7 @@
   .site-actions {
     margin-top: 0.35rem;
     padding-top: 0.75rem;
-    border-top: 1px solid rgb(230 207 138 / 0.18);
+    border-top: 1px solid rgb(20 48 86 / 0.1);
   }
 
   .nav-link {
@@ -427,7 +567,7 @@
     border-radius: 0.85rem;
     font-size: 0.95rem;
     font-weight: 600;
-    color: rgb(248 241 222 / 0.9);
+    color: var(--color-navy-950);
     white-space: nowrap;
   }
 
@@ -437,7 +577,7 @@
   }
 
   .nav-active {
-    color: var(--color-gold-100);
+    color: var(--color-navy-950);
     background: rgb(212 175 55 / 0.16);
     box-shadow: inset 0 0 0 1px rgb(212 175 55 / 0.5);
     text-decoration: none;
@@ -510,9 +650,10 @@
     width: 100%;
     margin-top: 0.4rem;
     padding: 0.35rem;
-    border: 1px solid rgb(230 207 138 / 0.35);
+    border: 1px solid rgb(20 48 86 / 0.12);
     border-radius: 1rem;
-    background: #0c2340;
+    background: #fff;
+    box-shadow: 0 12px 28px rgb(20 48 86 / 0.08);
     text-align: start;
   }
 
@@ -524,6 +665,52 @@
     font: inherit;
     cursor: pointer;
     text-align: start;
+  }
+
+  .nav-services {
+    position: relative;
+    width: 100%;
+  }
+
+  .nav-services-btn {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.4rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .nav-caret {
+    width: 0.42rem;
+    height: 0.42rem;
+    flex: none;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.12rem) rotate(45deg);
+  }
+
+  .nav-caret.is-open {
+    transform: translateY(0.12rem) rotate(225deg);
+  }
+
+  .nav-services-menu {
+    display: grid;
+    gap: 0.2rem;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.4rem;
+    border: 1px solid rgb(20 48 86 / 0.12);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 12px 28px rgb(20 48 86 / 0.08);
+    text-align: start;
+  }
+
+  .nav-services-menu .nav-link {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .nav-lang {
@@ -539,7 +726,7 @@
     height: 2.25rem;
     border: 1px solid rgb(230 207 138 / 0.55);
     border-radius: 999px;
-    color: var(--color-gold-100);
+    color: var(--color-navy-950);
     font-size: 0.85rem;
     font-weight: 700;
   }
@@ -630,6 +817,21 @@
       margin-top: 0;
       box-shadow: 0 18px 36px rgb(0 0 0 / 0.4);
     }
+
+    .nav-services,
+    .nav-services-btn {
+      width: auto;
+    }
+
+    .nav-services-menu {
+      position: absolute;
+      z-index: 50;
+      top: calc(100% + 0.45rem);
+      inset-inline-start: 0;
+      width: 12.5rem;
+      margin-top: 0;
+      box-shadow: 0 18px 36px rgb(0 0 0 / 0.4);
+    }
   }
 
   .nav-offer {
@@ -687,6 +889,12 @@
     .nav-offer {
       align-self: flex-start;
     }
+  }
+
+  .nav-services-menu .nav-offer {
+    width: 100%;
+    align-self: stretch;
+    justify-content: flex-start;
   }
 
   @media (min-width: 1180px) {
@@ -983,13 +1191,13 @@ input[type='email'] {
 }
 
 select {
-  color-scheme: dark;
+  color-scheme: light;
   accent-color: var(--color-gold-400);
 }
 
 select option {
-  background-color: var(--color-navy-900);
-  color: var(--color-gold-100);
+  background-color: #fff;
+  color: var(--color-navy-950);
 }
 
 select option:checked {
@@ -1006,15 +1214,15 @@ select option:checked {
   .field select {
     border: 0;
     background: transparent;
-    color: var(--color-gold-100);
+    color: var(--color-navy-950);
     padding-block: 0.15rem;
     padding-inline: 0 1.6rem;
   }
 
   select.field {
-    border: 1px solid rgb(230 207 138 / 0.35);
+    border: 1px solid rgb(111 84 18 / 0.35);
     border-radius: 0.85rem;
-    background: rgb(7 20 34 / 0.55);
+    background: #fff;
     padding-block: 0.7rem;
     padding-inline: 0.9rem 2.2rem;
   }
@@ -1027,17 +1235,17 @@ select option:checked {
     margin-top: 0.35rem;
     border: 1px solid rgb(230 207 138 / 0.45);
     border-radius: 1rem;
-    background: var(--color-navy-900);
+    background: #fff;
     padding: 0.35rem;
-    color: var(--color-gold-100);
-    box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+    color: var(--color-navy-950);
+    box-shadow: 0 18px 40px rgb(20 48 86 / 0.16);
   }
 
   select option {
     border-radius: 0.7rem;
     background: transparent;
     padding: 0.55rem 0.75rem;
-    color: var(--color-gold-100);
+    color: var(--color-navy-950);
   }
 
   select option:hover,
@@ -1047,7 +1255,7 @@ select option:checked {
   }
 
   select option:checked {
-    background: var(--color-gold-300);
+    background: var(--color-gold-400);
     color: var(--color-navy-950);
     font-weight: 700;
   }
@@ -1075,4 +1283,8 @@ select option:checked {
   .kicker {
     letter-spacing: 0.14em;
   }
+}
+
+.text-red-200 {
+  color: #9f1239;
 }

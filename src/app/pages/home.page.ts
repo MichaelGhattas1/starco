@@ -82,10 +82,10 @@ export class HomePage {
       })),
     }).subscribe({
       next: ({ hotels, sliders, about, trips, transports, offers }) => {
-        this.hotels.set(hotels);
-        this.trips.set(trips);
-        this.transports.set(transports);
-        this.offers.set(offers);
+        this.hotels.set(hotels.slice(0, 6));
+        this.trips.set(trips.slice(0, 6));
+        this.transports.set(transports.slice(0, 6));
+        this.offers.set(offers.filter((item) => item.isActive !== false).slice(0, 6));
         this.sliders.set(sliders);
         this.about.set(about);
         this.loading.set(false);

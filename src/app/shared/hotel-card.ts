@@ -14,11 +14,11 @@ import { firstImage } from '../core/media';
         @if (image()) {
           <img [src]="image()" [alt]="name()" class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
         } @else {
-          <div class="grid h-56 place-items-center bg-navy-800 font-display text-4xl text-gold-300">
+          <div class="grid h-56 place-items-center bg-[#f3efe6] font-display text-4xl text-navy-800">
             {{ initial() }}
           </div>
         }
-        <span class="absolute bottom-3 start-3 rounded-full bg-navy-950/80 px-3 py-1 text-xs text-gold-300">{{ rating() }}</span>
+        <span class="absolute bottom-3 start-3 rounded-full bg-navy-950/80 px-3 py-1 text-xs text-[#f8f1de]">{{ rating() }}</span>
       </a>
       <div class="flex flex-1 flex-col gap-3 p-5">
         <p class="kicker">{{ city() }}</p>

@@ -110,12 +110,12 @@
                 <img [src]="restaurantImages()[0]" [alt]="locale.t('hotel.restaurant') + ' ' + name()" class="h-full w-full object-cover" />
               </div>
               @if (restaurantImages()[1]; as second) {
-                <div class="absolute end-0 top-[18%] z-10 h-[48%] w-[54%] overflow-hidden rounded-[1.6rem] shadow-2xl ring-4 ring-navy-950">
+                <div class="absolute end-0 top-[18%] z-10 h-[48%] w-[54%] overflow-hidden rounded-[1.6rem] shadow-2xl ring-4 ring-white">
                   <img [src]="second" alt="" class="h-full w-full object-cover" />
                 </div>
               }
               @if (restaurantImages()[2]; as third) {
-                <div class="absolute bottom-0 start-[8%] z-20 aspect-square w-[40%] overflow-hidden rounded-full shadow-2xl ring-4 ring-navy-950">
+                <div class="absolute bottom-0 start-[8%] z-20 aspect-square w-[40%] overflow-hidden rounded-full shadow-2xl ring-4 ring-white">
                   <img [src]="third" alt="" class="h-full w-full object-cover" />
                 </div>
               }
@@ -169,7 +169,7 @@
               <div class="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[2rem]">
                 <img [src]="cafeImages()[0]" [alt]="locale.t('hotel.cafe') + ' ' + name()" class="h-full w-full object-cover" />
                 @if (cafeImages()[1]; as second) {
-                  <div class="absolute bottom-3 end-3 z-10 aspect-[4/3] w-2/5 max-w-48 overflow-hidden rounded-[1.4rem] shadow-2xl ring-4 ring-navy-950">
+                  <div class="absolute bottom-3 end-3 z-10 aspect-[4/3] w-2/5 max-w-48 overflow-hidden rounded-[1.4rem] shadow-2xl ring-4 ring-white">
                     <img [src]="second" alt="" class="h-full w-full object-cover" />
                   </div>
                 }

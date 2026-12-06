@@ -7,11 +7,12 @@ import { LocaleService } from '../core/locale.service';
 import { CurrencyService } from '../core/currency.service';
 import { firstImage, fromApiDate, mediaUrl } from '../core/media';
 import { BookingType, Trip } from '../core/models';
+import { ItineraryView } from '../shared/itinerary-view';
 import { ServiceBooking } from '../shared/service-booking';
 
 @Component({
   selector: 'app-trip-detail-page',
-  imports: [RouterLink, ServiceBooking],
+  imports: [RouterLink, ServiceBooking, ItineraryView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a routerLink="/trips" class="text-sm text-gold-300">{{ locale.t('list.allTrips') }}</a>
@@ -34,7 +35,7 @@ import { ServiceBooking } from '../shared/service-booking';
             <p class="text-sm text-gold-200/80">{{ fromApiDate(item.startDate) }} – {{ fromApiDate(item.endDate) }}</p>
           }
           <div class="rich-text text-gold-100/90" [innerHTML]="locale.pick(item.description, item.descriptionAr)"></div>
-          <div class="rich-text text-gold-100/90" [innerHTML]="locale.pick(item.itinerary, item.itineraryAr)"></div>
+          <app-itinerary [text]="locale.pick(item.itinerary, item.itineraryAr)" />
           @if (photos(item).length > 1) {
             <div class="grid grid-cols-3 gap-2">
               @for (src of photos(item); track src) {
@@ -49,7 +50,9 @@ import { ServiceBooking } from '../shared/service-booking';
             [itemId]="item.id"
             [title]="label(item)"
             [price]="item.pricePerPerson"
+            [childPrice]="item.pricePerChild"
             [needsParty]="true"
+            [tourGuideFee]="item.tourGuideFee"
           />
         }
       </div>

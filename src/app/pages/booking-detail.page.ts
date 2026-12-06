@@ -120,6 +120,9 @@ export class BookingDetailPage {
     if (reserved && reserved !== hotel && reserved !== room) {
       rows.push({ label: this.locale.t('book.reservedItem'), value: reserved, link: this.serviceLink(booking), wide: true });
     }
+    if (booking.includeTourGuide) {
+      rows.push({ label: this.locale.t('book.tourGuide'), value: this.currency.charge(booking.tourGuideFee ?? 0) });
+    }
     rows.push(
       { label: this.locale.t('field.adults'), value: String(booking.adults ?? 0) },
       { label: this.locale.t('field.children'), value: String(booking.children ?? 0) },

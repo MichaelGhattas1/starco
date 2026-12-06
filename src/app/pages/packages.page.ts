@@ -104,7 +104,7 @@ export class PackagesPage {
       })
       .subscribe({
         next: (items) => {
-          this.items.set(items ?? []);
+          this.items.set((items ?? []).filter((item) => item.isActive !== false));
           this.loading.set(false);
         },
         error: (error) => {
