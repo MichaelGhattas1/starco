@@ -388,6 +388,68 @@
     color: var(--color-gold-300);
   }
 
+  .gold-text {
+    color: lightgoldenrodyellow;
+    text-shadow: 0 1px 2px rgb(7 20 34 / 0.9), 0 6px 18px rgb(7 20 34 / 0.55);
+  }
+
+  .image-shade {
+    background: linear-gradient(to top, rgb(7 20 34 / 0.78) 0%, rgb(7 20 34 / 0.42) 38%, rgb(7 20 34 / 0.05) 72%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .image-shade-short {
+    background: linear-gradient(to top, rgb(7 20 34 / 0.72) 0%, rgb(7 20 34 / 0.28) 42%, transparent 70%);
+  }
+
+  .home-slider .slider-copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-slider h1.gold-text {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  .home-slider p.gold-text {
+    font-weight: 600;
+    line-height: 1.45;
+    text-shadow: 0 1px 2px rgb(7 20 34 / 0.95), 0 4px 14px rgb(7 20 34 / 0.65);
+  }
+
+  .home-slider .kicker {
+    color: lightgoldenrodyellow;
+    text-shadow: 0 1px 3px rgb(7 20 34 / 0.9);
+  }
+
+  .home-slider .slider-nav {
+    border-color: rgb(250 250 210 / 0.75);
+    background: rgb(7 20 34 / 0.42);
+    color: lightgoldenrodyellow;
+    text-shadow: 0 1px 3px rgb(7 20 34 / 0.85);
+  }
+
+  .home-slider .slider-dot {
+    box-shadow: 0 0 0 1px rgb(7 20 34 / 0.45);
+  }
+
+  .photo-badge {
+    text-shadow: 0 1px 2px rgb(7 20 34 / 0.8);
+  }
+
+  @media (max-width: 639px) {
+    .home-slider .image-shade {
+      background: linear-gradient(to top, rgb(7 20 34 / 0.88) 0%, rgb(7 20 34 / 0.55) 48%, rgb(7 20 34 / 0.12) 100%);
+    }
+
+    .home-slider p.gold-text {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+
   .on-shade,
   .on-shade :is(h1, p, button) {
     color: #f8f1de;

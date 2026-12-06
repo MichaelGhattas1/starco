@@ -13,12 +13,13 @@ import { firstImage } from '../core/media';
       <a [routerLink]="['/hotels', hotel().id]" [queryParams]="query()" class="relative block overflow-hidden">
         @if (image()) {
           <img [src]="image()" [alt]="name()" class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
+          <span class="image-shade image-shade-short absolute inset-0" aria-hidden="true"></span>
         } @else {
           <div class="grid h-56 place-items-center bg-[#f3efe6] font-display text-4xl text-navy-800">
             {{ initial() }}
           </div>
         }
-        <span class="absolute bottom-3 start-3 rounded-full bg-navy-950/80 px-3 py-1 text-xs text-[#f8f1de]">{{ rating() }}</span>
+        <span class="photo-badge absolute bottom-3 start-3 z-[1] rounded-full bg-navy-950/80 px-3 py-1 text-xs text-[lightgoldenrodyellow]">{{ rating() }}</span>
       </a>
       <div class="flex flex-1 flex-col gap-3 p-5">
         <p class="kicker">{{ city() }}</p>
