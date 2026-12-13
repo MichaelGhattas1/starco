@@ -1,3 +1,26 @@
+/**
+ * The booking API stores one tour-guide price and accepts only includeTourGuide.
+ * There is no per-person or per-quantity multiplier, so the fee is once per booking.
+ */
+export function tourGuideUnit(fee: number | null | undefined, enabled: boolean): number {
+  if (!enabled) {
+    return 0;
+  }
+  const amount = Number(fee);
+  if (!Number.isFinite(amount) || amount < 0) {
+    return 0;
+  }
+  return amount;
+}
+
+export function tourGuideOffered(fee: number | null | undefined, enabled: boolean): boolean {
+  if (!enabled) {
+    return false;
+  }
+  const amount = Number(fee);
+  return Number.isFinite(amount) && amount >= 0;
+}
+
 /** Flat tour-guide add-on. Included once, and only when the guest opts in. */
 export function quotedTourGuideFee(fee: number | null | undefined, include: boolean): number {
   if (!include) {

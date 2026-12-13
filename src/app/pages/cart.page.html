@@ -44,9 +44,12 @@
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="kicker">{{ locale.t('cart.checkout') }}</p>
-          <h2 class="mt-1 font-display text-4xl leading-none">{{ currency.charge(cart.total()) }}</h2>
+          <h2 class="mt-1 font-display text-4xl leading-none">{{ currency.charge(cart.total() + addonTotal()) }}</h2>
           <p class="mt-1 text-sm text-gold-200/70">{{ locale.t('cart.paymentNote', { code: currency.payment }) }}</p>
           <app-hotel-price class="mt-3" [base]="checkoutBase()" [quote]="cart.total()" />
+          @if (addonTotal() > 0) {
+            <p class="mt-2 text-sm text-gold-300">{{ locale.t('reserve.addonEach') }} · {{ currency.charge(addonTotal()) }}</p>
+          }
         </div>
         <p class="text-sm text-gold-200/70">{{ cart.count() }} {{ cart.count() === 1 ? locale.t('cart.stayOne') : locale.t('cart.stayMany') }}</p>
       </div>
@@ -65,6 +68,25 @@
           <input class="field" formControlName="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" />
         </label>
         <p class="text-sm text-gold-200/70">{{ locale.t('cart.phoneHint') }}</p>
+        @if (guideFee() > 0) {
+          <label class="grid cursor-pointer gap-1 rounded-[1.25rem] border border-gold-300/30 p-4">
+            <span class="flex items-center gap-2 font-semibold">
+              <input type="checkbox" formControlName="includeTourGuide" />
+              {{ locale.t('reserve.tourGuideOption', { amount: currency.display(guideFee()) }) }}
+            </span>
+            <span class="text-sm text-gold-200/80">{{ locale.t('reserve.addonEach') }}</span>
+          </label>
+        }
+        @if (assistFee() > 0) {
+          <label class="grid cursor-pointer gap-1 rounded-[1.25rem] border border-gold-300/30 p-4">
+            <span class="flex items-center gap-2 font-semibold">
+              <input type="checkbox" formControlName="includeMeetAndAssist" />
+              {{ locale.t('reserve.meetAssist') }}
+            </span>
+            <span class="text-sm text-gold-200/80">{{ locale.t('reserve.meetAssistLead') }}</span>
+            <span class="text-sm text-gold-300">{{ locale.t('reserve.tourGuideFee', { amount: currency.display(assistFee()) }) }} · {{ locale.t('reserve.addonEach') }}</span>
+          </label>
+        }
         @if (error()) {
           <p class="text-red-200" role="alert">{{ error() }}</p>
         }

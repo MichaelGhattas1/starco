@@ -121,7 +121,13 @@ export class BookingDetailPage {
       rows.push({ label: this.locale.t('book.reservedItem'), value: reserved, link: this.serviceLink(booking), wide: true });
     }
     if (booking.includeTourGuide) {
-      rows.push({ label: this.locale.t('book.tourGuide'), value: this.currency.charge(booking.tourGuideFee ?? 0) });
+      rows.push({ label: this.locale.t('book.tourGuide'), value: this.locale.t('book.included') });
+      if (booking.tourGuideFee != null && Number(booking.tourGuideFee) > 0) {
+        rows.push({ label: this.locale.t('book.tourGuideFee'), value: this.currency.charge(booking.tourGuideFee) });
+      }
+    }
+    if (booking.includeMeetAndAssist) {
+      rows.push({ label: this.locale.t('book.meetAssist'), value: this.locale.t('book.yes') });
     }
     rows.push(
       { label: this.locale.t('field.adults'), value: String(booking.adults ?? 0) },

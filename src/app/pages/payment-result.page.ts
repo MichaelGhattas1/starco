@@ -3,9 +3,10 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { errorMessage } from '../core/api-error';
 import { ApiService } from '../core/api.service';
-import { PAYMENT_CURRENCY } from '../core/currency.service';
+import { PAYMENT_CURRENCY, CurrencyService } from '../core/currency.service';
 import { UNPAID_KEY, UnpaidStay } from '../core/cart.store';
 import { LocaleService } from '../core/locale.service';
+import { BookingResult } from '../core/models';
 
 @Component({
   selector: 'app-payment-result-page',
@@ -19,7 +20,9 @@ export class PaymentResultPage {
   private readonly params = inject(ActivatedRoute).snapshot.queryParamMap;
 
   readonly locale = inject(LocaleService);
+  readonly currency = inject(CurrencyService);
   readonly loading = signal(false);
+  readonly booking = signal<BookingResult | null>(null);
   readonly message = signal('');
   readonly detail = signal('');
   readonly paymentRef = signal(this.params.get('paymentRef') ?? this.params.get('merchant_order_id') ?? '');
@@ -28,6 +31,13 @@ export class PaymentResultPage {
   constructor() {
     inject(Title).setTitle('Payment · Plaza Inn');
     this.message.set(this.locale.t('pay.needRef'));
+    const bookingId = this.params.get('bookingId');
+    if (bookingId) {
+      this.api.booking(bookingId).subscribe({
+        next: (booking) => this.booking.set(booking),
+        error: () => this.booking.set(null),
+      });
+    }
     const orderId = this.params.get('order') ?? this.params.get('id') ?? this.paymentRef();
     if (orderId) {
       this.paymentRef.set(orderId);

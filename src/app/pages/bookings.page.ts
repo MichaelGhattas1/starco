@@ -63,9 +63,15 @@ import { HotelPrice } from '../shared/hotel-price';
                 <app-hotel-price class="mt-3 max-w-md" [base]="hotelBase(item)" [quote]="item.totalPrice" mode="charge" />
               } @else {
                 <p class="text-sm text-gold-300">{{ money(item.totalPrice) }}</p>
-                @if (item.includeTourGuide) {
-                  <p class="text-xs text-gold-200/80">{{ locale.t('book.tourGuide') }} · {{ money(item.tourGuideFee) }}</p>
+              }
+              @if (item.includeTourGuide) {
+                <p class="text-xs text-gold-200/80">{{ locale.t('book.tourGuide') }}: {{ locale.t('book.included') }}</p>
+                @if (item.tourGuideFee != null && item.tourGuideFee > 0) {
+                  <p class="text-xs text-gold-200/80">{{ locale.t('book.tourGuideFee') }}: {{ money(item.tourGuideFee) }}</p>
                 }
+              }
+              @if (item.includeMeetAndAssist) {
+                <p class="text-xs text-gold-200/80">{{ locale.t('book.meetAssist') }}</p>
               }
               <p class="mt-2 text-sm text-gold-200/80">
                 {{ item.isPaid ? locale.t('pay.paid') : locale.t('pay.unpaid') }}
