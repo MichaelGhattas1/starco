@@ -2,12 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, throwError } from 'rxjs';
 import { errorMessage } from './api-error';
+import { readBookingResult, toBookingBody } from './booking-request';
 import { environment } from './environment';
 import { NoticeService } from './notice.service';
 import {
   AboutUs,
   AdminDashboardSummary,
   AvailableRoom,
+  BookingAddonSettings,
+  BookingAddonWrite,
   BookingQuery,
   BookingRequest,
   BookingResult,
@@ -48,8 +51,8 @@ export class ApiService {
   private readonly notice = inject(NoticeService);
   private readonly base = environment.apiUrl;
 
-  hotels(): Observable<Hotel[]> {
-    return this.get<unknown>('/api/Hotel').pipe(map((value) => readList<Hotel>(value)));
+  hotels(query: { MinPrice?: number | null; MaxPrice?: number | null } = {}): Observable<Hotel[]> {
+    return this.get<unknown>(`/api/Hotel${toQuery(query)}`).pipe(map((value) => readList<Hotel>(value)));
   }
 
   hotel(id: string): Observable<Hotel> {
@@ -108,7 +111,7 @@ export class ApiService {
   }
 
   createBooking(body: BookingRequest): Observable<BookingResult> {
-    return this.send<BookingResult>('POST', '/api/bookings', body);
+    return this.send<unknown>('POST', '/api/bookings', toBookingBody(body)).pipe(map((value) => readBookingResult(value)));
   }
 
   createPayment(body: PaymentRequest): Observable<unknown> {
@@ -121,6 +124,14 @@ export class ApiService {
 
   dashboardSummary(fromDate?: string | null, toDate?: string | null): Observable<AdminDashboardSummary> {
     return this.get<AdminDashboardSummary>(`/api/AdminDashboard/summary${toQuery({ fromDate, toDate })}`);
+  }
+
+  bookingAddons(): Observable<BookingAddonSettings> {
+    return this.get<BookingAddonSettings>('/api/BookingAddonSettings');
+  }
+
+  updateBookingAddons(body: BookingAddonWrite): Observable<unknown> {
+    return this.send('PUT', '/api/BookingAddonSettings', body);
   }
 
   sliders(): Observable<HomeSlider[]> {
