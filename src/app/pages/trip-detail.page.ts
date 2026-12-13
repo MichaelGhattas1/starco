@@ -52,7 +52,6 @@ import { ServiceBooking } from '../shared/service-booking';
             [price]="item.pricePerPerson"
             [childPrice]="item.pricePerChild"
             [needsParty]="true"
-            [tourGuideFee]="item.tourGuideFee"
           />
         }
       </div>

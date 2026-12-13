@@ -231,6 +231,7 @@ export interface BookingResult {
   extraBed?: boolean | null;
   includeTourGuide?: boolean | null;
   tourGuideFee?: number | null;
+  includeMeetAndAssist?: boolean | null;
   totalPrice: number;
   checkIn: string;
   checkOut: string;
@@ -314,7 +315,7 @@ export interface BookingRequest {
   checkOut?: string;
   extraBed?: boolean;
   includeTourGuide?: boolean;
-  tourGuideFee?: number;
+  includeMeetAndAssist?: boolean;
   encodedTripId?: string;
   encodedTransportId?: string;
   encodedEventId?: string;
@@ -353,7 +354,6 @@ export interface Trip {
   durationHours: number;
   pricePerPerson: number;
   pricePerChild: number;
-  tourGuideFee?: number | null;
   priceRange: string | null;
   maxCapacity: number;
   startDate: string | null;
@@ -375,7 +375,6 @@ export interface TripWrite {
   durationHours: number;
   pricePerPerson: number;
   pricePerChild: number;
-  tourGuideFee?: number | null;
   priceRange: string | null;
   maxCapacity: number;
   startDate?: string | null;
@@ -495,7 +494,6 @@ export interface TravelPackage {
   descriptionAr: string | null;
   durationDays: number;
   packagePrice: number;
-  tourGuideFee?: number | null;
   priceRange: string | null;
   maxPackagesAvailable: number;
   startDate: string | null;
@@ -521,7 +519,6 @@ export interface PackageWrite {
   descriptionAr: string;
   durationDays: number;
   packagePrice: number;
-  tourGuideFee?: number | null;
   priceRange: string | null;
   maxPackagesAvailable: number;
   startDate?: string | null;
@@ -544,6 +541,21 @@ export interface PackageQuery {
   DurationDays?: number | null;
   IncludesHotel?: boolean | null;
   IsActive?: boolean | null;
+}
+
+export interface BookingAddonSettings {
+  isTourGuideEnabled: boolean;
+  tourGuidePrice: number;
+  isMeetAndAssistEnabled: boolean;
+  meetAndAssistPrice: number;
+  updatedAt?: string | null;
+}
+
+export interface BookingAddonWrite {
+  isTourGuideEnabled: boolean;
+  tourGuidePrice: number;
+  isMeetAndAssistEnabled: boolean;
+  meetAndAssistPrice: number;
 }
 
 export interface CatalogCount {

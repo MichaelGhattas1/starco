@@ -7,7 +7,7 @@ import { ApiService } from '../core/api.service';
 import { CurrencyService } from '../core/currency.service';
 import { LocaleService } from '../core/locale.service';
 import { fromApiDate, fromApiDateTime, toApiDateTime } from '../core/media';
-import { AdminDashboardSummary, CatalogCount } from '../core/models';
+import { AdminDashboardSummary, BookingAddonSettings, CatalogCount } from '../core/models';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -44,6 +44,10 @@ import { AdminDashboardSummary, CatalogCount } from '../core/models';
       <a routerLink="/admin/partners" class="panel p-5"><p class="kicker">{{ locale.t('admin.partners') }}</p><p class="font-display text-5xl">{{ partners() }}</p></a>
       <a routerLink="/admin/users" class="panel p-5"><p class="kicker">{{ locale.t('admin.users') }}</p><p class="font-display text-5xl">{{ users() }}</p></a>
       <a routerLink="/admin/currency" class="panel p-5"><p class="kicker">{{ locale.t('admin.currency') }}</p><p class="font-display text-5xl">{{ currency.applied() }}</p></a>
+      <a routerLink="/admin/addons" class="panel p-5">
+        <p class="kicker">{{ locale.t('admin.addons') }}</p>
+        <p class="mt-2 text-sm leading-6 text-gold-200/80">{{ addonSummary() }}</p>
+      </a>
     </div>
     @if (summary(); as desk) {
       <div class="no-print mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -288,6 +292,7 @@ export class DashboardPage {
   readonly eventCounts = signal<CatalogCount | null>(null);
   readonly packageCounts = signal<CatalogCount | null>(null);
   readonly summary = signal<AdminDashboardSummary | null>(null);
+  readonly addons = signal<BookingAddonSettings | null>(null);
   readonly from = signal('');
   readonly to = signal('');
   readonly loading = signal(true);
@@ -297,6 +302,7 @@ export class DashboardPage {
   constructor() {
     inject(Title).setTitle('Admin · Plaza Inn');
     this.api.partners().pipe(catchError(() => of([]))).subscribe((list) => this.partners.set(list.length));
+    this.api.bookingAddons().pipe(catchError(() => of(null))).subscribe((settings) => this.addons.set(settings));
     this.reload(true);
   }
 
@@ -312,6 +318,24 @@ export class DashboardPage {
     };
     window.addEventListener('afterprint', restore);
     window.print();
+  }
+
+  addonSummary(): string {
+    const settings = this.addons();
+    if (!settings) {
+      return this.locale.t('addon.title');
+    }
+    return [
+      `${this.locale.t('addon.tourGuide')}: ${this.addonFee(settings.isTourGuideEnabled, settings.tourGuidePrice)}`,
+      `${this.locale.t('addon.meetAssist')}: ${this.addonFee(settings.isMeetAndAssistEnabled, settings.meetAndAssistPrice)}`,
+    ].join(' · ');
+  }
+
+  private addonFee(enabled: boolean, price: number): string {
+    if (!enabled) {
+      return this.locale.t('book.no');
+    }
+    return this.currency.charge(Number(price) || 0);
   }
 
   periodLabel(): string {

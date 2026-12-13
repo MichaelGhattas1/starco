@@ -8,10 +8,11 @@ import { CartStore } from '../core/cart.store';
 import { LocaleService } from '../core/locale.service';
 import { NoticeService } from '../core/notice.service';
 import { PaperAirplaneHero } from '../shared/paper-airplane-hero';
+import { SiteSearch } from '../shared/site-search';
 
 @Component({
   selector: 'app-public-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, PaperAirplaneHero],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, PaperAirplaneHero, SiteSearch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './public-shell.html',
   host: {

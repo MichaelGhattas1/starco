@@ -9,8 +9,8 @@ import { AuthService } from '../core/auth.service';
 import { PAYMENT_CURRENCY, CurrencyService } from '../core/currency.service';
 import { paymentLink, toApiDateTime } from '../core/media';
 import { LocaleService } from '../core/locale.service';
-import { BookingRequest, BookingType } from '../core/models';
-import { partyBase, quantityBase, quotedTourGuideFee, withTourGuide } from '../core/tour-guide';
+import { BookingAddonSettings, BookingRequest, BookingType } from '../core/models';
+import { partyBase, quantityBase, quotedTourGuideFee, tourGuideOffered, tourGuideUnit } from '../core/tour-guide';
 
 @Component({
   selector: 'app-service-booking',
@@ -64,10 +64,24 @@ import { partyBase, quantityBase, quotedTourGuideFee, withTourGuide } from '../c
         >
           <span class="flex items-center gap-2 font-semibold">
             <input type="checkbox" formControlName="includeTourGuide" />
-            {{ locale.t('reserve.tourGuide') }}
+            {{ locale.t('reserve.tourGuideOption', { amount: currency.display(guideFee()) }) }}
           </span>
-          <span class="text-sm text-gold-200/80">{{ locale.t('reserve.tourGuideLead') }}</span>
-          <span class="text-sm text-gold-300">{{ locale.t('reserve.tourGuideFee', { amount: currency.display(configuredGuideFee()) }) }}</span>
+          <span class="text-sm text-gold-200/80">{{ locale.t('reserve.tourGuideOnce') }}</span>
+        </label>
+      }
+      @if (hasMeetAssist()) {
+        <label
+          class="grid cursor-pointer gap-1 rounded-[1.25rem] border p-4 transition"
+          [class.border-gold-300]="quote().includeMeetAndAssist"
+          [class.bg-gold-300/10]="quote().includeMeetAndAssist"
+          [class.border-gold-300/30]="!quote().includeMeetAndAssist"
+        >
+          <span class="flex items-center gap-2 font-semibold">
+            <input type="checkbox" formControlName="includeMeetAndAssist" />
+            {{ locale.t('reserve.meetAssist') }}
+          </span>
+          <span class="text-sm text-gold-200/80">{{ locale.t('reserve.meetAssistLead') }}</span>
+          <span class="text-sm text-gold-300">{{ locale.t('reserve.tourGuideFee', { amount: currency.display(assistFee()) }) }}</span>
         </label>
       }
       @if (price() != null) {
@@ -76,14 +90,20 @@ import { partyBase, quantityBase, quotedTourGuideFee, withTourGuide } from '../c
             <dt>{{ locale.t('reserve.base') }}</dt>
             <dd>{{ currency.display(baseAmount()) }}</dd>
           </div>
-          @if (hasTourGuide()) {
+          @if (guideAmount() > 0) {
             <div class="flex items-center justify-between gap-3">
               <dt>{{ locale.t('reserve.tourGuideLine') }}</dt>
               <dd>{{ currency.display(guideAmount()) }}</dd>
             </div>
           }
+          @if (assistAmount() > 0) {
+            <div class="flex items-center justify-between gap-3">
+              <dt>{{ locale.t('reserve.meetAssistLine') }}</dt>
+              <dd>{{ currency.display(assistAmount()) }}</dd>
+            </div>
+          }
           <div class="mt-1 flex items-center justify-between gap-3 border-t border-gold-300/20 pt-2 font-semibold">
-            <dt>{{ locale.t('book.total') }}</dt>
+            <dt>{{ locale.t('reserve.total') }}</dt>
             <dd class="text-gold-300">{{ currency.display(totalAmount()) }}</dd>
           </div>
         </dl>
@@ -118,10 +138,12 @@ export class ServiceBooking {
   /** Per-child price for trips. Packages leave this empty. */
   readonly childPrice = input<number | null>(null);
   readonly needsParty = input(false);
-  /** Optional tour guide fee set by the admin. The checkbox is offered only when it is above zero. */
-  readonly tourGuideFee = input<number | null | undefined>(null);
-  readonly hasTourGuide = computed(() => quotedTourGuideFee(this.tourGuideFee(), true) > 0);
-  readonly configuredGuideFee = computed(() => quotedTourGuideFee(this.tourGuideFee(), true));
+  private readonly addons = signal<BookingAddonSettings | null>(null);
+  readonly offersTourGuide = computed(() => this.kind() === BookingType.Trip || this.kind() === BookingType.Package);
+  readonly guideFee = computed(() => tourGuideUnit(this.addons()?.tourGuidePrice, !!this.addons()?.isTourGuideEnabled));
+  readonly assistFee = computed(() => quotedTourGuideFee(this.addons()?.meetAndAssistPrice, !!this.addons()?.isMeetAndAssistEnabled));
+  readonly hasTourGuide = computed(() => this.offersTourGuide() && tourGuideOffered(this.addons()?.tourGuidePrice, !!this.addons()?.isTourGuideEnabled));
+  readonly hasMeetAssist = computed(() => this.kind() === BookingType.Transport && this.assistFee() > 0);
 
   readonly working = signal(false);
   readonly error = signal<string | null>(null);
@@ -135,6 +157,7 @@ export class ServiceBooking {
     adults: [1, [Validators.min(1), Validators.max(50)]],
     children: [0, [Validators.min(0), Validators.max(50)]],
     includeTourGuide: false,
+    includeMeetAndAssist: false,
   });
   readonly quote = signal(this.form.getRawValue());
 
@@ -149,6 +172,22 @@ export class ServiceBooking {
     }
     this.quote.set(this.form.getRawValue());
     this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => this.quote.set(this.form.getRawValue()));
+    this.api.bookingAddons().subscribe({
+      next: (settings) => {
+        this.addons.set(settings);
+        if (!settings?.isTourGuideEnabled) {
+          this.form.controls.includeTourGuide.setValue(false);
+        }
+        if (this.kind() !== BookingType.Transport || !settings?.isMeetAndAssistEnabled) {
+          this.form.controls.includeMeetAndAssist.setValue(false);
+        }
+      },
+      error: () => {
+        this.addons.set(null);
+        this.form.controls.includeTourGuide.setValue(false);
+        this.form.controls.includeMeetAndAssist.setValue(false);
+      },
+    });
   }
 
   baseAmount(): number {
@@ -160,11 +199,15 @@ export class ServiceBooking {
   }
 
   guideAmount(): number {
-    return quotedTourGuideFee(this.tourGuideFee(), this.hasTourGuide() && this.quote().includeTourGuide);
+    return quotedTourGuideFee(this.guideFee(), this.hasTourGuide() && this.quote().includeTourGuide);
+  }
+
+  assistAmount(): number {
+    return this.hasMeetAssist() && this.quote().includeMeetAndAssist ? this.assistFee() : 0;
   }
 
   totalAmount(): number {
-    return withTourGuide(this.baseAmount(), this.tourGuideFee(), this.hasTourGuide() && this.quote().includeTourGuide);
+    return this.baseAmount() + this.guideAmount() + this.assistAmount();
   }
 
   submit(): void {
@@ -191,11 +234,8 @@ export class ServiceBooking {
       body.adults = Number(value.adults);
       body.children = Number(value.children);
     }
-    if (this.hasTourGuide()) {
-      const include = value.includeTourGuide;
-      body.includeTourGuide = include;
-      body.tourGuideFee = include ? this.configuredGuideFee() : 0;
-    }
+    body.includeTourGuide = this.hasTourGuide() && value.includeTourGuide;
+    body.includeMeetAndAssist = this.hasMeetAssist() && value.includeMeetAndAssist;
     const id = this.itemId();
     if (this.kind() === BookingType.Trip) {
       body.encodedTripId = id;
