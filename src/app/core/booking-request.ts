@@ -12,7 +12,7 @@ export function toBookingBody(input: BookingRequest): BookingRequest {
     children: clamp(input.children, 0, 50, 0),
     quantity: clamp(input.quantity, 1, 1000, 1),
     includeTourGuide: input.includeTourGuide === true,
-    includeMeetAndAssist: input.includeMeetAndAssist === true,
+    includeMeetAndAssist: bookingType === BookingType.Transport && input.includeMeetAndAssist === true,
   };
 
   if (bookingType === BookingType.Hotel) {

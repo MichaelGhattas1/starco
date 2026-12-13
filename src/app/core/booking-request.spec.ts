@@ -58,8 +58,32 @@ describe('booking request', () => {
     expect(body.extraBed).toBe(false);
     expect(body.checkIn).toBe('2026-12-20T12:00:00.000Z');
     expect(body.includeTourGuide).toBe(false);
-    expect(body.includeMeetAndAssist).toBe(true);
+    expect(body.includeMeetAndAssist).toBe(false);
     expect(body.encodedTripId).toBeUndefined();
+  });
+
+  it('allows meet and assist only on transport bookings', () => {
+    const transport = toBookingBody({
+      bookingType: BookingType.Transport,
+      encodedTransportId: 'ride-1',
+      serviceDate: '2026-12-20T12:00:00',
+      customerName: 'Ada Guest',
+      customerEmail: 'user@example.com',
+      customerPhone: '01000000000',
+      includeMeetAndAssist: true,
+    });
+    const trip = toBookingBody({
+      bookingType: BookingType.Trip,
+      encodedTripId: 'trip-1',
+      serviceDate: '2026-12-20T12:00:00',
+      customerName: 'Ada Guest',
+      customerEmail: 'user@example.com',
+      customerPhone: '01000000000',
+      includeMeetAndAssist: true,
+    });
+
+    expect(transport.includeMeetAndAssist).toBe(true);
+    expect(trip.includeMeetAndAssist).toBe(false);
   });
 
   it('clamps counts that fall outside the booking contract', () => {

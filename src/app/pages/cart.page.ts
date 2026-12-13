@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FieldError } from '../shared/field-error';
 import { Title } from '@angular/platform-browser';
@@ -11,7 +12,8 @@ import { CartLine, CartStore, lineBase, lineTotal, stayNights, UNPAID_KEY, Unpai
 import { PAYMENT_CURRENCY, CurrencyService } from '../core/currency.service';
 import { paymentLink, toApiDateTime } from '../core/media';
 import { LocaleService } from '../core/locale.service';
-import { BookingResult, BookingType } from '../core/models';
+import { BookingAddonSettings, BookingResult, BookingType } from '../core/models';
+import { quotedTourGuideFee } from '../core/tour-guide';
 import { HotelPrice } from '../shared/hotel-price';
 
 @Component({
@@ -34,10 +36,15 @@ export class CartPage {
   readonly error = signal<string | null>(null);
   readonly payNote = signal<string | null>(null);
   readonly held = signal<{ line: CartLine; booking: BookingResult }[]>([]);
+  private readonly addons = signal<BookingAddonSettings | null>(null);
+  readonly guideFee = computed(() => quotedTourGuideFee(this.addons()?.tourGuidePrice, !!this.addons()?.isTourGuideEnabled));
+  readonly picked = signal({ includeTourGuide: false });
+  readonly addonTotal = computed(() => (this.picked().includeTourGuide ? this.guideFee() : 0) * this.cart.count());
   readonly form = inject(FormBuilder).nonNullable.group({
     customerName: ['', Validators.required],
     customerEmail: ['', [Validators.required, Validators.email]],
     phone: ['', [Validators.required, Validators.pattern(/^\d{6,15}$/)]],
+    includeTourGuide: false,
   });
 
   constructor() {
@@ -50,6 +57,14 @@ export class CartPage {
     if (email) {
       this.form.controls.customerEmail.disable();
     }
+    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      const value = this.form.getRawValue();
+      this.picked.set({ includeTourGuide: value.includeTourGuide });
+    });
+    this.api.bookingAddons().subscribe({
+      next: (settings) => this.addons.set(settings),
+      error: () => this.addons.set(null),
+    });
     this.quoteLines();
   }
 
@@ -141,6 +156,8 @@ export class CartPage {
       children: 0,
       roomsCount: 1,
       extraBed: false,
+      includeTourGuide: this.guideFee() > 0 && guest.includeTourGuide,
+      includeMeetAndAssist: false,
       customerName: guest.customerName,
       customerEmail: guest.customerEmail,
       customerPhone: guest.phone,

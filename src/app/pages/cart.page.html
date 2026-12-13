@@ -77,16 +77,6 @@
             <span class="text-sm text-gold-200/80">{{ locale.t('reserve.addonEach') }}</span>
           </label>
         }
-        @if (assistFee() > 0) {
-          <label class="grid cursor-pointer gap-1 rounded-[1.25rem] border border-gold-300/30 p-4">
-            <span class="flex items-center gap-2 font-semibold">
-              <input type="checkbox" formControlName="includeMeetAndAssist" />
-              {{ locale.t('reserve.meetAssist') }}
-            </span>
-            <span class="text-sm text-gold-200/80">{{ locale.t('reserve.meetAssistLead') }}</span>
-            <span class="text-sm text-gold-300">{{ locale.t('reserve.tourGuideFee', { amount: currency.display(assistFee()) }) }} · {{ locale.t('reserve.addonEach') }}</span>
-          </label>
-        }
         @if (error()) {
           <p class="text-red-200" role="alert">{{ error() }}</p>
         }

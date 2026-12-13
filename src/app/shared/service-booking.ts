@@ -143,7 +143,7 @@ export class ServiceBooking {
   readonly guideFee = computed(() => tourGuideUnit(this.addons()?.tourGuidePrice, !!this.addons()?.isTourGuideEnabled));
   readonly assistFee = computed(() => quotedTourGuideFee(this.addons()?.meetAndAssistPrice, !!this.addons()?.isMeetAndAssistEnabled));
   readonly hasTourGuide = computed(() => this.offersTourGuide() && tourGuideOffered(this.addons()?.tourGuidePrice, !!this.addons()?.isTourGuideEnabled));
-  readonly hasMeetAssist = computed(() => this.assistFee() > 0);
+  readonly hasMeetAssist = computed(() => this.kind() === BookingType.Transport && this.assistFee() > 0);
 
   readonly working = signal(false);
   readonly error = signal<string | null>(null);
@@ -178,10 +178,14 @@ export class ServiceBooking {
         if (!settings?.isTourGuideEnabled) {
           this.form.controls.includeTourGuide.setValue(false);
         }
+        if (this.kind() !== BookingType.Transport || !settings?.isMeetAndAssistEnabled) {
+          this.form.controls.includeMeetAndAssist.setValue(false);
+        }
       },
       error: () => {
         this.addons.set(null);
         this.form.controls.includeTourGuide.setValue(false);
+        this.form.controls.includeMeetAndAssist.setValue(false);
       },
     });
   }
