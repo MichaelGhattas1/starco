@@ -9,6 +9,7 @@
     <a routerLink="/" class="logo-mark site-logo" aria-label="Starco" (click)="closeMenu()">
       <img src="assets/logo.png" alt="" />
     </a>
+    <app-site-search (engaged)="closeMenu()" />
     <button
       type="button"
       class="nav-toggle"

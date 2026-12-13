@@ -25,6 +25,7 @@ export const routes: Routes = [
       },
       { path: 'about', loadComponent: () => import('./pages/about.page').then((m) => m.AboutPage) },
       { path: 'contact', loadComponent: () => import('./pages/contact.page').then((m) => m.ContactPage) },
+      { path: 'search', loadComponent: () => import('./pages/search.page').then((m) => m.SearchPage) },
       { path: 'login', loadComponent: () => import('./pages/login.page').then((m) => m.LoginPage) },
       { path: 'register', loadComponent: () => import('./pages/register.page').then((m) => m.RegisterPage) },
       { path: 'forgot-password', loadComponent: () => import('./pages/forgot.page').then((m) => m.ForgotPage) },
@@ -75,6 +76,10 @@ export const routes: Routes = [
       {
         path: 'currency',
         loadComponent: () => import('./admin/currency-admin.page').then((m) => m.CurrencyAdminPage),
+      },
+      {
+        path: 'addons',
+        loadComponent: () => import('./admin/addon-settings.page').then((m) => m.AddonSettingsPage),
       },
       {
         path: 'hotels',
